@@ -1,75 +1,62 @@
-# React + TypeScript + Vite
+# 02-react-cafe
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Café service feedback widget built with React, TypeScript, and Vite. Visitors rate **Sip Happens Café** as Good, Neutral, or Bad and see live vote totals plus the positive feedback rate.
 
-Currently, two official plugins are available:
+This is homework for the GoIT Full Stack course. Votes live in React state only — they are not saved to a server and reset on page reload.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**Repository:** [github.com/groteskzp/02-react-cafe](https://github.com/groteskzp/02-react-cafe)
 
-## React Compiler
+## Live demo
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+[https://02-react-cafe-eta-lime.vercel.app](https://02-react-cafe-eta-lime.vercel.app)
 
-Note: This will impact Vite dev & build performances.
+## Features / functionality
 
-## Expanding the ESLint configuration
+- Café heading and a short prompt to rate the service
+- Vote buttons: **Good**, **Neutral**, and **Bad**
+- **Reset** button, shown only after at least one vote
+- Statistics: counts per category, total votes, and positive rate (`good / total`, rounded to a percent)
+- Empty state message **No feedback yet** until the first vote
+- Client-side state with React `useState` (no API, no persistence)
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Tech stack
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- [React](https://react.dev/) 19
+- [TypeScript](https://www.typescriptlang.org/)
+- [Vite](https://vite.dev/) 8 with `@vitejs/plugin-react`
+- [modern-normalize](https://github.com/sindresorhus/modern-normalize)
+- CSS Modules for component styles
+- ESLint
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Source layout under `src/`:
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+src/
+├── components/   # App, CafeInfo, VoteOptions, VoteStats, Notification
+├── types/        # Votes and VoteType
+├── assets/
+├── global.css
+└── main.tsx
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Getting started
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+You need Node.js and npm.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+git clone https://github.com/groteskzp/02-react-cafe.git
+cd 02-react-cafe
+npm install
+npm run dev
 ```
+
+Open the local URL printed by Vite (usually `http://localhost:5173`).
+
+## Scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Vite development server |
+| `npm run build` | Type-check with `tsc -b` and create a production build |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run ESLint |
